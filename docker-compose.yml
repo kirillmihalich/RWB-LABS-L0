@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: orders_db
+      POSTGRES_USER: orders_user
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  nats-streaming:
+    image: nats-streaming:0.25.5
+    command: "-p 4222 -m 8222 --store FILE --dir /data/store"
+    ports:
+      - "4222:4222"   # NATS client port
+      - "8222:8222"   # Monitoring
+    volumes:
+      - natsdata:/data/store
+
+volumes:
+  pgdata:
+  natsdata:

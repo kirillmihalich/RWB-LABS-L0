@@ -1,0 +1,18 @@
+# Binaries
+*.exe
+*.exe~
+
+# Go
+/bin/
+/tmp/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
